@@ -93,6 +93,7 @@ import {
   SLP_CREATOR_DEFAULT_IMAGE_GENERATION_PROMPT,
   SLP_CREATOR_DEFAULT_IMAGE_PROMPT_INTERPRETATION,
 } from "./slp-settings-image-prompts.js";
+import { SLURP_IDEATION_SETTINGS_DEFAULTS, slurpIdeationSettingsShape } from "./slp-settings-ideation.js";
 import {
   LEGACY_SLP_CREATOR_DEFAULT_GENERATION_GUIDANCE,
   LEGACY_SLURP_DEFAULT_GENERATION_GUIDANCE,
@@ -309,6 +310,7 @@ export const slurpSettingsSchema = z.object({
   shareWithMemory: z.boolean(), // Tell Long-Term Memory about the Creators; off by default (`slp-ltm-intake.ts`).
   /** Post planning: `classic`, the model picks the subject; `beats`, a beat from the card (`slp-post-beat.ts`). */
   postPlanner: z.enum(["classic", "beats"]),
+  ...slurpIdeationSettingsShape, // The Creator chooses the idea (`slp-post-ideation.ts`).
   /** "Daily life": how often an ordinary post is a day-to-day life moment. See `slp-life-moments.ts`. */
   lifeMomentRate: z.enum(["rarely", "sometimes", "often"]),
   /** Entries each Life details list takes, in the editor and from a card reading. Longer saved lists stay. */
@@ -576,6 +578,7 @@ export const DEFAULT_SLURP_SETTINGS: SlurpSettings = {
   shareWithMemory: false,
   // Beats by default: the fixes for same-y, canon-less, tame posts live there.
   postPlanner: "beats",
+  ...SLURP_IDEATION_SETTINGS_DEFAULTS,
   lifeMomentRate: "sometimes",
   lifeDetailsMax: SLURP_LIFE_DETAILS_DEFAULT,
   storyJobs: { ...SLURP_STORY_JOB_DEFAULTS },

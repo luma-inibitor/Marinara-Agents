@@ -21,7 +21,7 @@ import {
   refreshAllCreatorsNow,
   refreshTargetedCreatorsNow,
 } from "./slp-post-operation.js";
-import { resolveSlurpAutomaticPostAccess } from "./slp-automatic-post-access.js";
+import { resolveSlurpAutomaticPostAccess } from "./slp-post-ideation-access.js";
 import { admissionModeForRequest } from "../../../services/generation/connection-admission.js";
 import type { SlpRouter } from "../../base/host/slp-web-routes.js";
 import { slurpPostTypeSchema } from "../../modules/requests/slp-request-schemas.js";
