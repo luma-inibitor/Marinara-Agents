@@ -145,7 +145,7 @@ export async function generateCreatorPost(
     sourceCharacterContext,
     source: linkedPublicAccount,
   });
-  const sequence = await noodle.countNoodlerPostsByAccount(account.id);
+  const sequence = await noodle.nextNoodlerPostSequence(account.id, { claim: !input.previewOnly });
   const story = await loadSlurpStoryState(db, account.id, at); // closet, brief lines and deck beats
   const wardrobe = await loadSlpPostWardrobe(db, input, linkedPublicAccount, sourceCharacterContext);
   const recentWardrobeIds = slurpRecentLookIds(recentPosts);
