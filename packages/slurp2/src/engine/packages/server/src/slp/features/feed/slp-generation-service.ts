@@ -11,7 +11,8 @@ import { isDebugAgentsEnabled } from "../../../config/runtime-config.js";
 import { newId } from "../../../utils/id-generator.js";
 import type { DB } from "../../../db/connection.js";
 import { describeSlurpPostCondition } from "./slp-post-condition-service.js";
-import { planSlurpPostSpice, resolveSlurpPostDial } from "./slp-post-spice.js";
+import { resolveSlurpPostDial } from "./slp-post-spice.js";
+import { planSlurpPostIdea } from "./slp-post-ideation-service.js";
 import { logger, logDebugOverride } from "../../../lib/logger.js";
 import { clampGenerationMaxOutputTokens } from "../../../services/generation/output-token-limits.js";
 import { resolveStoredChatOptions } from "../../../services/generation/generation-parameters.js";
@@ -96,7 +97,7 @@ import type {
 } from "./slp-generation-contract.js";
 import { slpExtensionOn } from "../../../../../shared/src/slp/slp-extensions.js";
 import { slurpWorldNow as worldNow } from "../../../../../shared/src/slp/slp-world-clock.js";
-import { loadSlpPostWardrobe, planSlpPostWardrobe } from "./slp-post-wardrobe.js";
+import { loadSlpPostWardrobe } from "./slp-post-wardrobe.js";
 
 export type { GeneratedCreatorPostResult, PreparedCreatorPostResult } from "./slp-generation-contract.js";
 
@@ -268,8 +269,8 @@ export async function generateCreatorPost(
       })
     : null;
   const shootCamera = slurpScreenFreeCamera(shoot?.cameraSource, screens);
-  const camera = shootCamera ?? cameraSource;
-  const cameraInstruction = camera ? slurpCameraSourceInstruction(camera) : undefined;
+  let camera = shootCamera ?? cameraSource;
+  let cameraInstruction = camera ? slurpCameraSourceInstruction(camera) : undefined;
   // The shoot rides in the content-type block: a block of its own would be dead for non-callback posts.
   const contentTypeInstruction = axes
     ? [
@@ -305,26 +306,10 @@ export async function generateCreatorPost(
     () => SLURP_BUILT_IN_EXPLICIT_LEVEL,
   );
   // Beats plan the heat per post, up to the dial; caption and picture both read this one level.
-  const explicitLevel = plannedBeat
+  const plannedLevel = plannedBeat
     ? slurpPlannedExplicitLevel(dialLevel, plannedBeat.heatFloor ?? 0, account.id, sequence)
     : dialLevel;
-  const postWardrobe = planSlpPostWardrobe(
-    wardrobe,
-    {
-      level: explicitLevel,
-      access: input.request.access,
-      intent: axes?.intent,
-      postImages,
-      askModelForScene,
-      directed,
-      shoot,
-      stageFacts: account.settings.stage,
-      lookId: input.wardrobeLookId,
-    },
-    story.state.wardrobe,
-  );
-  const { bare, stageFacts } = postWardrobe;
-  const spiced = await planSlurpPostSpice(db, {
+  const spiced = await planSlurpPostIdea(db, {
     account,
     source: linkedPublicAccount,
     disclosureMode,
@@ -332,17 +317,31 @@ export async function generateCreatorPost(
     intent: axes?.intent,
     teaser: isTeaser,
     directed,
-    explicitLevel,
+    explicitLevel: plannedLevel,
     dialLevel,
     collabs: slpExtensionOn(settings, "storylines") ? settings.creatorCollabs : null,
     recentPosts,
     sequence,
     variation,
     beat: plannedBeat,
-    teasedKind: purpose.spiceKind,
     at,
+    idea: {
+      input,
+      camera,
+      purpose,
+      shoot,
+      project,
+      reusedMedia,
+      wardrobe,
+      story,
+      beatRun,
+      postImages,
+      askModelForScene,
+    },
   });
-  const { postLevel, angle: spiceAngle, beat } = spiced;
+  const { postLevel, angle: spiceAngle, beat, postWardrobe, pictureLevel: explicitLevel } = spiced;
+  const { bare, stageFacts } = postWardrobe;
+  [camera, cameraInstruction] = [spiced.camera, spiced.cameraLine];
   const mentioned = await resolveSlurpMentionedCast(db, account.id, input.request.noodlerPostGuide ?? "");
   const castIds = [...new Set([...(beat?.castIds ?? []), ...mentioned.ids])];
   variation = spiced.variation;
@@ -602,7 +601,7 @@ export async function generateCreatorPost(
           draftImagePrompt,
           askModelForImagePrompt,
           wardrobeSelection,
-          planner: { mode: settings.postPlanner, beat, claimCheck, heat: { dial: dialLevel, planned: explicitLevel } },
+          planner: { ...spiced.planner, beat, claimCheck, heat: { dial: dialLevel, planned: explicitLevel } },
           flavour: flavourShaped,
         }),
       );
