@@ -166,6 +166,8 @@ export function limitsForDarkness(
 export const DEFAULT_IMAGE_RATING: ImageRating = "sfw";
 /** The player's image style (Settings → Images & videos): a short line of art-style words. */
 export const IMAGE_STYLE_MAX = 300;
+/** A run's sticker style (POST /runs/:run/settings): art-style words that replace the default chibi look. */
+export const STICKER_STYLE_MAX = 600;
 /** #3169: the longest animated scene the player may ask for (Settings → Images & videos), in seconds. */
 export const FILM_SECONDS_MIN = 5;
 export const FILM_SECONDS_MAX = 45;
