@@ -142,6 +142,9 @@ export interface GenerateJsonResult<T> {
   value: T;
   connectionId: string;
   model: string;
+  /** The accepted reply's finish reason and text, as the provider gave them. */
+  finishReason: string;
+  text: string;
 }
 
 /**
@@ -161,7 +164,7 @@ export function resolveConnectionId(world: Pick<World, "connections"> | null, jo
 }
 
 const REFUSAL =
-  /\b(?:I(?:'|’)?m (?:not able|unable)|I (?:can(?:no|'|’)?t|cannot|won(?:'|’)t|am unable|am not able)|I must decline)\b[^.]{0,120}\b(?:write|continue|help|assist|comply|create|provide|produce|generate|engage)\b|\bagainst (?:my|the) (?:guidelines|content policy|usage polic(?:y|ies))\b/i;
+  /\b(?:I(?:'|’)?m (?:not able|unable)|I (?:can(?:no|'|’)?t|cannot|won(?:'|’)t|am unable|am not able)|I must decline)\b[^.]{0,120}\b(?:write|continue|help|assist|comply|create|provide|produce|generate|engage|fulfill?)\b|\bagainst (?:my|the) (?:guidelines|content policy|usage polic(?:y|ies))\b/i;
 
 /** Only check the writer's own words. Never scan a character's dialogue for a refusal. */
 export function writerDeclined(text: string): boolean {
@@ -209,7 +212,9 @@ export const fitSafety = (maxContext: number) => Math.max(512, Math.ceil(maxCont
 export const promptRoom = (maxContext: number, messages: readonly OtomeMessage[]) =>
   maxContext - fitSafety(maxContext) - estimateMessages(messages);
 
-type Attempt<T> = { ok: true; value: T } | { ok: false; declined: boolean; issues: string; content: string };
+type Attempt<T> =
+  | { ok: true; value: T; finishReason: string; text: string }
+  | { ok: false; declined: boolean; issues: string; content: string };
 
 function check<T extends object>(
   request: GenerateJsonRequest<T>,
@@ -252,7 +257,7 @@ function check<T extends object>(
   const normalized = request.normalize ? request.normalize(parsed.data, repair) : parsed.data;
   if (normalized === null) return fail("the reply did not pass the content checks");
   if (typeof normalized === "string") return fail(normalized);
-  return { ok: true, value: normalized };
+  return { ok: true, value: normalized, finishReason, text };
 }
 
 /** An Engine flag, which a record may carry as a boolean or as "true"/"false". */
@@ -494,7 +499,14 @@ export async function generateJson<T extends object>(
   };
 
   const first = await complete(messages, request.label);
-  if (first.ok) return { value: first.value, connectionId, model: model.model };
+  const accepted = (attempt: Extract<Attempt<T>, { ok: true }>): GenerateJsonResult<T> => ({
+    value: attempt.value,
+    connectionId,
+    model: model.model,
+    finishReason: attempt.finishReason,
+    text: attempt.text,
+  });
+  if (first.ok) return accepted(first);
 
   const shape = request.replyShape ?? "the JSON object";
   const note = `That reply did not match the required format: ${first.issues}. Reply again with ONLY ${shape}.`;
@@ -510,7 +522,7 @@ export async function generateJson<T extends object>(
           if (error instanceof OtomeForgeError && error.code === "capacity") return null;
           throw error;
         });
-  if (second?.ok) return { value: second.value, connectionId, model: model.model };
+  if (second?.ok) return accepted(second);
 
   // #2728: the job goes along, so Switch connection changes the connection that wrote it.
   if (first.declined && (!second || second.declined)) throw declinedReply(request.label, request.job);
