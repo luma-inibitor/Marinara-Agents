@@ -54,7 +54,7 @@ import { normalizePlayer } from "../schemas/player.js";
 import { readRun, readyCutout, type RunDocuments } from "../schemas/state.js";
 import { STICKER_LABEL_MAX, STICKER_LOOK_MAX, normalizeUnit } from "../schemas/unit.js";
 import { cutoutView } from "./cutout.js";
-import { worldStyle } from "./image-client.js";
+import { imageConnectionFor, worldStyle } from "./image-client.js";
 import {
   imagesOf,
   paintIsLive,
@@ -584,7 +584,7 @@ function paintSticker(
     async check(): Promise<PaintCheck> {
       const run = await readRun(deps.store, runId);
       if (!run || !ours(owedStickers(run).find((entry) => entry.id === sticker.id)?.art)) return "gone";
-      if (run.world.images.connectionId !== connectionId) return "stopped";
+      if (imageConnectionFor(run.world.images, "sprites") !== connectionId) return "stopped";
       if (!options.consent && run.world.images.ask) return "waiting-consent";
       return "paint";
     },
@@ -646,7 +646,7 @@ export function queueStickers(deps: ArtDeps, runId: string, options: StickerQueu
     for (;;) {
       if (options.active && !options.active()) return;
       const run = await readRun(deps.store, runId);
-      const connectionId = run?.world.images.connectionId;
+      const connectionId = run ? imageConnectionFor(run.world.images, "sprites") : undefined;
       const next = run && connectionId ? owedStickers(run).find((sticker) => !sticker.art) : undefined;
       if (!run || !connectionId || !next) return;
       const release = startPaint(runId, ownerOf(next.id));
@@ -741,7 +741,7 @@ export async function paintStickerNow(
     async () => {
       const { run, sticker } = await read();
       if (sticker.art?.state === "ready" && !(painted && samePicture(sticker.art, first))) return sticker.art;
-      const connectionId = run.world.images.connectionId;
+      const connectionId = imageConnectionFor(run.world.images, "sprites");
       if (!connectionId) throw new OtomeForgeError(503, "This world has no image connection.", "no-connection");
       const at = new Date().toISOString();
       const claimed = await saveArt(deps, runId, sticker, (current) =>

@@ -18,6 +18,7 @@ import {
 } from "@forge-kit/image-avatar-references.mjs";
 import type { CapabilityRuntimeHost } from "@marinara-engine/shared";
 import type { CharacterCaption } from "../../../../../client/src/features/otome-forge/shared/api-types.js";
+import type { ImagePurpose } from "../../../../../client/src/features/otome-forge/shared/image-purpose.js";
 
 /** Whose likeness a look keeps: the fields forgeWrapImageReferenceClient reads to find a reference image. */
 export interface ImageSubject {
@@ -25,6 +26,8 @@ export interface ImageSubject {
   cardId?: string;
   personaId?: string;
   portrait?: string;
+  /** Their base look as painted or installed, on its backdrop: the first likeness for their own looks and portrait. */
+  baseArt?: string;
   /** The last likeness the kit tries, after the card or persona avatar and `portrait` (cgSubjects: their outfit). */
   avatarPath?: string;
   /**
@@ -719,6 +722,10 @@ export function createImageClient({
   async function likeness(client: ImageClient, subject: Omit<ImageSubject, "kind">, method?: string) {
     const cardId = str(subject.cardId);
     const both = method === "generatePortrait" || method === "generateOutfit";
+    const base = both && !subject.avatarOnly ? forgeLocalAvatarPath(subject.baseArt) : "";
+    const baseImage = base ? await client.cardAvatarImage(base) : null;
+    if (baseImage?.base64 && /^image\//u.test(baseImage.mime))
+      return `data:${baseImage.mime};base64,${baseImage.base64}`;
     if (cardId && !subject.avatarOnly && !cardId.includes("..") && !/[\\/]/u.test(cardId)) {
       try {
         const sprites: unknown = await request(`/api/sprites/${encodeURIComponent(cardId)}`);
@@ -808,23 +815,28 @@ export function paintsWithNovelAi(row: Record<string, unknown>): boolean {
   return model.includes("nai-diffusion") || host === "novelai.net" || host.endsWith(".novelai.net");
 }
 
-/** What a picture is, for the connection that paints it (Settings → Images). */
-export type ImageKind = "background" | "scene" | "art";
+/** What a picture is, for the connection that paints it (Settings → Images, and `purposeConnections`). */
+export type ImageKind = "background" | "scene" | "art" | ImagePurpose;
 
 /**
  * The connection that paints a `kind` of picture: a background (a place) or scene art (a story CG, a date's keepsake, a
- * hangout's memento, a photo) by its own choice when one is made, anything else and an unchosen kind by the image
- * connection. Null for a world played without images: the image connection turns pictures on, never the other two.
+ * hangout's memento, a photo) by its own choice when one is made, then the `scenes` purpose connection; a purpose
+ * (`scenes` for banner, item and tarot art, `sprites`, `expressions`) by its purpose connection; anything else and an
+ * unchosen kind by the image connection. Null for a world played without images: the image connection turns pictures
+ * on, never the others.
  */
 export interface ImageConnections {
   connectionId: string | null;
   backgroundConnectionId?: string;
   sceneConnectionId?: string;
+  purposeConnections?: Partial<Record<ImagePurpose, string>>;
 }
 
 export function imageConnectionFor(images: ImageConnections, kind: ImageKind): string | null {
   if (!images.connectionId) return null;
   const own =
     kind === "background" ? images.backgroundConnectionId : kind === "scene" ? images.sceneConnectionId : undefined;
-  return own || images.connectionId;
+  const purpose: ImagePurpose | undefined =
+    kind === "background" || kind === "scene" ? "scenes" : kind === "art" ? undefined : kind;
+  return own || (purpose && images.purposeConnections?.[purpose]) || images.connectionId;
 }

@@ -33,12 +33,13 @@ import type { DocTarget, Normalize, OtomeStore } from "../store.js";
 import {
   GALLERY_REF_PREFIX,
   galleryRef,
+  type ImageClient,
   imageClientFor,
   ImageProviderError,
-  type ImageClient,
+  imageConnectionFor,
   type ImageSubject,
-  worldStyle,
   type PaintedImage,
+  worldStyle,
 } from "./image-client.js";
 import { type ImagePrompt, LOOK_SIZE, lookPrompt } from "../prompts.js";
 
@@ -488,6 +489,7 @@ export async function readSubject(
         kind: "character",
         personaId: player.personaId,
         ...(player.portrait ? { portrait: player.portrait } : {}),
+        ...(player.art?.url ? { baseArt: player.art.url } : {}),
       },
     };
   }
@@ -506,6 +508,7 @@ export async function readSubject(
       kind: "character",
       ...(unit.cardId ? { cardId: unit.cardId } : {}),
       ...(unit.portrait ? { portrait: unit.portrait } : {}),
+      ...(unit.art?.url ? { baseArt: unit.art.url } : {}),
       outfits: unit.outfits,
     },
   };
@@ -576,7 +579,7 @@ export async function paintClaimed(
   { prompt, negativePrompt, debugMode, started }: PaintClaimedOptions,
 ): Promise<Paint> {
   const built = await lookPromptFor(deps, runId, owner, { prompt, negativePrompt }, debugMode);
-  const connectionId = built.world.images.connectionId;
+  const connectionId = imageConnectionFor(built.world.images, "sprites");
   if (!connectionId) throw new OtomeForgeError(503, "This world has no image connection.", "no-connection");
   const pending: Paint = { state: "pending", at: new Date().toISOString() };
   await savePaint(deps, runId, owner, pending);

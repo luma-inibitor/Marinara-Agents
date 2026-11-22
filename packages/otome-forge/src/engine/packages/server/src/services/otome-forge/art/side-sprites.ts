@@ -33,7 +33,7 @@ import { normalizeWorld } from "../schemas/world.js";
 import { readCard } from "../setup/cast.js";
 import { cutoutView, queueCutouts, type CutoutClient } from "./cutout.js";
 import type { OtomeArt } from "./expressions.js";
-import { worldStyle, type ImageSubject } from "./image-client.js";
+import { imageConnectionFor, type ImageSubject, worldStyle } from "./image-client.js";
 import {
   imagesOf,
   paintRecord,
@@ -214,7 +214,7 @@ async function paintSprite(
       ]);
       const art = sides?.people[key]?.art;
       if (!world || art?.state !== "pending" || art.at !== at) return "gone";
-      if (world.images.connectionId !== connectionId || !world.images.sideSprites) return "stopped";
+      if (imageConnectionFor(world.images, "sprites") !== connectionId || !world.images.sideSprites) return "stopped";
       if (!consent && world.images.ask) return "waiting-consent";
       return "paint";
     },
@@ -256,7 +256,7 @@ export async function queueSideSprite(
   { debugMode, review }: SideSpriteMode,
 ): Promise<SidePerson | null> {
   const world = await deps.store.readDoc(worldId(runId), normalizeWorld);
-  const connectionId = world?.images.connectionId;
+  const connectionId = world ? imageConnectionFor(world.images, "sprites") : undefined;
   if (!world?.images.sideSprites || !connectionId || !activeOf(deps)()) return null;
   const release = startPaint(runId, sideOwner(key));
   if (!release) return null;
@@ -337,7 +337,7 @@ export async function paintSideNow(
       if (!person.cardId && !person.look) {
         throw new OtomeForgeError(409, `${person.name}'s look is not written yet.`, "conflict");
       }
-      const connectionId = world.images.connectionId;
+      const connectionId = imageConnectionFor(world.images, "sprites");
       if (!connectionId) throw new OtomeForgeError(503, "This world has no image connection.", "no-connection");
       const at = new Date().toISOString();
       const claimed = await updateIfChanged(
