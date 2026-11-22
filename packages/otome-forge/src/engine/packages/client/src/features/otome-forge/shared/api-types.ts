@@ -8,6 +8,7 @@ import type { DatePlan, DateScore } from "./dates";
 import type { Prestige, PrestigeKind } from "./economy";
 import type { Face, MusicMood } from "./faces";
 import type { FriendBible, FriendState, FriendStoryKind } from "./friends";
+import type { ImagePurpose } from "./image-purpose";
 import type { ClawRound } from "./claw";
 import type { HearthMood, HearthState } from "./hearth";
 import type { KittyRound } from "./kitty";
@@ -211,7 +212,14 @@ export interface ImageSettings {
    * (S/art/library.ts) and is never painted; absent or false: places are painted as before.
    */
   library?: boolean;
+  /** How much of a person a look or base portrait shows; absent is full body. */
+  lookFraming?: LookFraming;
+  /** A connection per kind of picture (SH/image-purpose.ts); a purpose left out uses `connectionId`. */
+  purposeConnections?: Partial<Record<ImagePurpose, string>>;
 }
+
+export const LOOK_FRAMINGS = ["full-body", "thigh-up", "waist-up"] as const;
+export type LookFraming = (typeof LOOK_FRAMINGS)[number];
 
 export type ForgeStepState = "pending" | "running" | "done" | "failed" | "waiting-consent";
 /**
@@ -510,6 +518,12 @@ export interface Player {
 /** The protagonist as the client sees them: never what the player typed for the bible call (`creation`). */
 export type PlayerView = Omit<Player, "creation">;
 
+export interface FaceNotes {
+  restraint: string;
+  lines: Record<Face, string>;
+  at: string;
+}
+
 export type ArcStageKey = "1" | "2" | "3" | "4" | "5" | "6";
 export type RevealStage = 2 | 3 | 4 | 5 | 6;
 export type ClawCheat = "steady" | "nudge" | "extra" | "freeze" | "calculate";
@@ -654,6 +668,8 @@ export interface Unit {
    * means the love interests ever counts them.
    */
   friend?: FriendBible;
+  /** How this person shows each face, written once from the bible (S/art/face-notes.ts) for their expression edits. */
+  faceNotes?: FaceNotes;
 }
 
 /**
@@ -2380,6 +2396,8 @@ export interface SettingsInput {
       | "sideSprites"
       | "nameKnownCharacters"
       | "library"
+      | "lookFraming"
+      | "purposeConnections"
     >
   >;
   connections?: Connections;

@@ -207,6 +207,7 @@ import type {
   StoryArc,
   Unit,
   World,
+  LookFraming,
 } from "../../../../client/src/features/otome-forge/shared/api-types.js";
 import { ARCHETYPES, isArchetypeId } from "../../../../client/src/features/otome-forge/shared/archetypes.js";
 import {
@@ -7985,8 +7986,13 @@ export const LOOK_SIZE = { width: 832, height: 1216 } as const;
 /** CGs and places. */
 export const SCENE_SIZE = { width: 768, height: 1344 } as const;
 
-const LOOK_POSE = "full body, standing, neutral pose";
-export const LOOK_FRAMING = `${LOOK_POSE}, plain flat mid-grey background`;
+const LOOK_POSES: Record<LookFraming, string> = {
+  "full-body": "full body, standing, neutral pose",
+  "thigh-up": "shown from mid-thigh up, head near the top of the frame, no knees or feet, standing, relaxed pose",
+  "waist-up": "shown from the waist up, head near the top of the frame, standing, relaxed pose",
+};
+const lookPose = (world?: Pick<World, "images">) => LOOK_POSES[world?.images.lookFraming ?? "full-body"];
+export const LOOK_FRAMING = `${LOOK_POSES["full-body"]}, plain flat mid-grey background`;
 
 /**
  * The Engine's sprite mattes (sprite-background.service.ts selectSpriteChromaMatte): the one whose colour the look
@@ -8041,9 +8047,12 @@ function cutoutBackground(input: Pick<LookInput, "identityLine" | "outfitLine" |
 
 /** A generated look on its cut-out backdrop; callers can retain legacy mid-grey framing by omitting matte. */
 export function lookFraming(
-  input: Pick<LookInput, "identityLine" | "outfitLine" | "matte" | "alternateForm" | "singleFigure" | "style">,
+  input: Pick<LookInput, "identityLine" | "outfitLine" | "matte" | "alternateForm" | "singleFigure" | "style"> & {
+    world?: Pick<World, "images">;
+  },
 ): string {
-  const pose = input.alternateForm || input.singleFigure ? `solo, single character, ${LOOK_POSE}` : LOOK_POSE;
+  const framed = lookPose(input.world);
+  const pose = input.alternateForm || input.singleFigure ? `solo, single character, ${framed}` : framed;
   if (!input.matte) return `${pose}, plain flat mid-grey background`;
   return `${pose}, ${cutoutBackground(input)}`;
 }
@@ -8076,7 +8085,7 @@ function lookReferenceNote(
   }
   if (input.noLikenessReference) return "";
   return sentence(
-    `If a reference picture of ${name} is attached, use it only for ${name}'s face, hair and build: ${name} wears only the outfit written here, never the clothes, hood, hat or accessories in that picture, and never its pose, framing or background`,
+    `If a reference picture of ${name} is attached, use it for ${name}'s face, hair, build and art style: ${name} wears only the outfit written here, never the clothes, hood, hat or accessories in that picture, and never its pose or background`,
   );
 }
 
@@ -8087,6 +8096,10 @@ const LOOK_NEGATIVE =
 /** Alternate-form looks must never paint the original look next to the alternate form. */
 const ALT_FORM_NEGATIVE =
   "two people, multiple characters, side by side, split screen, comparison, before and after, character sheet, duplicate body";
+const lookNegative = (world: Pick<World, "images">) =>
+  (world.images.lookFraming ?? "full-body") === "full-body"
+    ? LOOK_NEGATIVE
+    : LOOK_NEGATIVE.replace("cropped feet, ", "");
 /** Content exclusions: non-explicit adult assets allow romance and revealing clothing, never nudity or sex acts. */
 const RATING_NEGATIVE: Record<ImageRating, string> = {
   sfw: "nudity, nsfw, sexual content, lingerie",
@@ -8269,7 +8282,7 @@ export function lookPrompt(input: LookInput, edited: Partial<ImagePrompt> = {}):
   const negativePrompt = edited.negativePrompt?.trim()
     ? withTags(edited.negativePrompt, negative)
     : mergeTags(
-        LOOK_NEGATIVE,
+        lookNegative(world),
         input.alternateForm || input.singleFigure ? ALT_FORM_NEGATIVE : "",
         input.matte ? MATTE_NEGATIVE : "",
         bareHead,
@@ -8720,9 +8733,12 @@ export function selfiePrompt(
   return cgPrompt({ ...input, brief, use: "cg", framing: SELFIE_FRAMING }, edited);
 }
 
+const FACE_GUARD =
+  "Keep it restrained but clearly visible even when the picture is shown small. No tears, no bared teeth, no cartoon effects. Do not crop, zoom or change the image size.";
+
 export interface ExpressionInput {
   /** The love interest as stored: his name, identity and outfit lines, and his bible's presentation. */
-  unit: Pick<Unit, "name" | "identityLine" | "outfitLine" | "portrait" | "outfits" | "bible" | "friend">;
+  unit: Pick<Unit, "name" | "identityLine" | "outfitLine" | "portrait" | "outfits" | "bible" | "friend" | "faceNotes">;
   /** The image the face is painted onto (his worn look, or his portrait). */
   base: string;
   face: Face;
@@ -8758,11 +8774,15 @@ export function expressionPrompt(input: ExpressionInput): ImagePrompt {
       : unit.identityLine.trim()
         ? unit
         : { ...unit, identityLine: (unit.bible ?? unit.friend)?.look.identityLine ?? "" };
+  const notes = baseOutfit?.keepLikeness === false ? undefined : unit.faceNotes;
+  const looks = notes
+    ? { ...FACE_LOOKS, [input.face]: [notes.lines[input.face], FACE_LOOKS[input.face][1]] as [string, string] }
+    : FACE_LOOKS;
   const written =
     input.edited?.prompt ??
     forgeStoryExpressionPrompt(expressionUnit, input.base, input.face, profile, {
       tagged,
-      looks: FACE_LOOKS,
+      looks,
     }).prompt;
   // The kit keeps the reference's backdrop ("same background"), and so does a reviewed prompt kept for a retry; a
   // see-through face replaces it (#2654).
@@ -8771,7 +8791,8 @@ export function expressionPrompt(input: ExpressionInput): ImagePrompt {
         .filter((tag) => tag.toLowerCase() !== "same background")
         .join(", ")
     : written;
-  const prose = sentence(prompt);
+  const own = notes && !tagged ? [sentence(notes.restraint), FACE_GUARD].filter(Boolean).join(" ") : "";
+  const prose = sentence(own && input.edited?.prompt === undefined ? `${sentence(prompt)} ${own}` : prompt);
   const safetyTail = sentence(required);
   const hasSafetyTail =
     prose === safetyTail || (prose.endsWith(safetyTail) && /[.!?…]\s+$/u.test(prose.slice(0, -safetyTail.length)));
@@ -8780,6 +8801,65 @@ export function expressionPrompt(input: ExpressionInput): ImagePrompt {
     prompt: adultsOnly(world, tagged ? withTags(prompt, required) : hasSafetyTail ? prose : `${prose} ${safetyTail}`),
     negativePrompt: mergeTags("nudity, sexual content", style.negativeTags, input.edited?.negativePrompt ?? ""),
   };
+}
+
+export interface FaceNotesInput {
+  world: Pick<World, "content" | "images" | "setting" | "premise">;
+  unit: Pick<Unit, "name" | "identityLine" | "bible">;
+}
+
+/** How one love interest shows each of the five faces, for their expression edits (S/art/face-notes.ts). */
+export function faceNotesMessages({ world, unit }: FaceNotesInput): OtomeMessage[] {
+  const name = unit.name;
+  const bible = unit.bible;
+  const shape = `{"restraint": "...", ${FACES.map((face) => `"${face}": "..."`).join(", ")}}`;
+  const system = [
+    `You write how ${name}, a love interest of an otome visual novel, shows five feelings on their face, for an image model that edits one illustration of them into each expression.`,
+    "Reply with ONLY a JSON object of this shape:",
+    shape,
+    "FIELDS",
+    `- restraint: one sentence on how much ${name}'s face shows at all, from who they are (a guarded, disciplined person shows little; an open one more).`,
+    `- ${FACES.join(", ")}: each a noun phrase starting with "a" or "an" that names the feeling the way ${name} would have it, then a colon, then what the brows, eyes, mouth and jaw do. Example of the form only: "a rare, unguarded tender look: the heavy brow eases, the eyes soften and hold the viewer, the corners of the closed mouth lift into a very small, reluctant smile".`,
+    "RULES",
+    `- In character: how this person would show it, given their mask, their tells and who they are underneath, not a generic expression. A cold person's anger may be quiet; a flustered one may refuse to show it.`,
+    "- Restrained but visible when the picture is small. Face only: no pose, hands, clothes, background, tears, bared teeth or cartoon effects.",
+    "- English only, visual only: no names, story or dialogue.",
+    "",
+    otomeContentContract({ world, lis: [{ name }], kind: "planner" }),
+  ].join("\n");
+  const person = bible
+    ? JSON.stringify({
+        presentation: bible.look.presentation,
+        looks: unit.identityLine.trim() || bible.look.identityLine,
+        publicFace: bible.publicFace,
+        archetype: bible.archetype,
+        mask: bible.mask,
+        trueSelf: bible.trueSelf,
+        flaws: bible.flaws,
+        virtues: bible.virtues,
+        fear: bible.fear,
+        voice: {
+          register: bible.voice.register,
+          careLanguage: bible.voice.careLanguage,
+          angerStyle: bible.voice.angerStyle,
+          samples: bible.voice.samples,
+        },
+      })
+    : unit.identityLine;
+  const user = [
+    "THE SETTING",
+    world.setting.trim() || world.premise.trim(),
+    "",
+    name.toUpperCase(),
+    person,
+    "",
+    `Write how ${name} shows each face now.`,
+    otomeContractReminder("planner"),
+  ].join("\n");
+  return [
+    { role: "system", content: system },
+    { role: "user", content: user },
+  ];
 }
 
 // #2044: chat stickers
