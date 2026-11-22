@@ -34,7 +34,7 @@
 // POST /runs/:run/delete {confirmTitle}    → {index}; removes every `${R}:*` document, the run's gallery images and its
 //                                             animated scenes' films (S/art/film.ts)
 // POST /runs/:run/settings {content?, images?, videos?, connections?, language?, lorebookIds?, dailyMessages?,
-//      groupSquabbles?, dateInvites?, memoryTokens?, sexScenes?}
+//      groupSquabbles?, dateInvites?, memoryTokens?, sexScenes?, narrationFallback?}
 //      → {world: WorldView}; with an image connection, each paint step the world lacks is added, waiting for the tap.
 //      #2637: lorebookIds replaces the Engine lorebooks the story uses ([] for none; past 100, the first 100), from the
 //      next prompt on.
@@ -49,6 +49,8 @@
 //      that leaves Heat SFW lets go of the kinks a bible not written yet was waiting for. #2728: sexScenes hands the
 //      scenes that reach sex to `connections.sex`, under NSFW Heat only (SH/content.ts sexHandoff). #3169: `videos` are
 //      the animated scenes' settings, each field on its own; `explicitConnectionId` "" goes back to `connectionId`.
+//      narrationFallback names the connection that writes a scene again after a soft refusal
+//      (S/story/narration-fallback.ts); it must be one this Engine resolves (400 `bad-request`), and null clears it.
 // GET  /runs/:run/lis/:li/bible?spoilers=1 → {bible}
 // POST /runs/:run/lis/:li/bible {bible}    → {bible}
 // POST /runs/:run/lis/:li/intimacy          → {intimacy: true}; writes his missing intimacy block only (1 call;
@@ -311,6 +313,7 @@ const SettingsBody = z.object({
     })
     .optional(),
   connections: ConnectionsSchema.optional(),
+  narrationFallback: z.string().trim().min(1).max(ID_MAX).nullable().optional(),
   language: z.string().min(1).max(LANGUAGE_MAX).optional(),
   writingStyle: z.string().optional(),
   bannedPhrases: z.string().max(OWN_BANNED_PHRASES_MAX).optional(),
@@ -915,6 +918,12 @@ export const registerRunRoutes: RegisterRoutes = (router, deps) => {
           "no-embeddings",
         );
       }
+      if (body.narrationFallback) {
+        const id = body.narrationFallback;
+        await runtime.languageModels.resolveForRequest({ connectionId: id }).catch(() => {
+          throw badRequest(`No connection ${id} for the narration fallback.`);
+        });
+      }
       const at = new Date().toISOString();
       // #2147: whose look is Engine art, so the paint steps a connection adds are done for them (S/setup/forge.ts).
       const cast = {
@@ -964,8 +973,12 @@ export const registerRunRoutes: RegisterRoutes = (router, deps) => {
               )
               .map((step) => step.id.slice("paint:".length))
           : [];
+        const { narrationFallback: _fallback, ...rest } = current;
+        const narrationFallback =
+          body.narrationFallback === undefined ? current.narrationFallback : body.narrationFallback;
         return {
-          ...current,
+          ...rest,
+          ...(narrationFallback ? { narrationFallback } : {}),
           language: body.language?.trim() || current.language,
           writingStyle: body.writingStyle !== undefined ? body.writingStyle.trim() : current.writingStyle,
           bannedPhrases: body.bannedPhrases !== undefined ? body.bannedPhrases.trim() : current.bannedPhrases,
