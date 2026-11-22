@@ -40,7 +40,7 @@ import { normalizeWorld } from "../schemas/world.js";
 import { withPersonaImageAppearance } from "../setup/cast.js";
 import type { OtomeStore } from "../store.js";
 import { cgReferences, cgSubjects, outfitCutouts } from "./cg.js";
-import { worldStyle } from "./image-client.js";
+import { imageConnectionFor, worldStyle } from "./image-client.js";
 import type { ItemArtDeps, ItemPaintOptions } from "./outfits.js";
 import {
   imagesOf,
@@ -216,7 +216,7 @@ function paintDeckCard(
       ]);
       const art = deck.cards[key]?.art;
       if (!world || art?.state !== "pending" || art.at !== at) return "gone";
-      if (world.images.connectionId !== connectionId) return "stopped";
+      if (imageConnectionFor(world.images, "scenes") !== connectionId) return "stopped";
       if (!consent && world.images.ask) return "waiting-consent";
       return "paint";
     },
@@ -251,7 +251,7 @@ export async function claimDeckCards(
   { debugMode, review }: ItemPaintOptions,
 ): Promise<string[]> {
   const world = await deps.store.readDoc(worldId(runId), normalizeWorld);
-  const connectionId = world?.images.connectionId;
+  const connectionId = world ? imageConnectionFor(world.images, "scenes") : undefined;
   if (!world || !connectionId || !activeOf(deps)()) return [];
   const deck = await readDeck(deps.store, runId);
   const wanted = new Map(cards.map((card) => [deckKey(card, li), card] as const));
@@ -316,7 +316,7 @@ export async function claimFriendCard(
   { debugMode, review }: ItemPaintOptions,
 ): Promise<string | null> {
   const world = await deps.store.readDoc(worldId(runId), normalizeWorld);
-  const connectionId = world?.images.connectionId;
+  const connectionId = world ? imageConnectionFor(world.images, "scenes") : undefined;
   if (!world || !connectionId || !activeOf(deps)()) return null;
   const key = friendCardKey(card, id);
   if ((await readDeck(deps.store, runId)).cards[key]) return null;
@@ -403,7 +403,7 @@ export async function paintTarotCardNow(
     },
     async () => {
       const { run, key } = await readEntry(deps, runId, li, card);
-      const connectionId = run.world.images.connectionId;
+      const connectionId = imageConnectionFor(run.world.images, "scenes");
       if (!connectionId) throw new OtomeForgeError(503, "This world has no image connection.", "no-connection");
       const at = new Date().toISOString();
       const claimed = await updateIfChanged(deps.store, deckTarget(runId), normalizeDeck, (current) => {
