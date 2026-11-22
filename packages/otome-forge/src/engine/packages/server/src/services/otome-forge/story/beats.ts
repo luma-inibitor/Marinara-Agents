@@ -188,6 +188,7 @@ import { arcCovering, listArcs } from "./arc.js";
 import type { ChapterDeps } from "./chapters.js";
 import { revealAlternateForm } from "../items/alternate-form.js";
 import { namesPerson, noteSideSpeakers, type SideCastDeps } from "./side-cast.js";
+import { narrateScene } from "./narration-fallback.js";
 import {
   OWN_ANSWER_LABEL,
   type StoryContext,
@@ -1715,7 +1716,7 @@ async function generateBeat(
     children: (run.friends ?? []).filter((unit) => childTag(unit)),
   };
   let body: Omit<Beat, "key" | "i" | "kind" | "choiceCanon" | "applied" | "readThrough" | "written" | "rewrites">;
-  let written: { connectionId: string; model: string };
+  let written: Omit<Beat["written"], "at">;
   // #3169: a limit or a choice of the player's changed the scene from what its arc planned, or still decides it, so its
   // film shows the scene as it was written, not the plan they may have declined.
   let offPlan = false;
@@ -1767,32 +1768,45 @@ async function generateBeat(
     written = { connectionId, model };
   } else {
     if (!pov && explicitBeat(run.world, node)) context.explicitSources = sceneBoundaries(input);
-    const { value, connectionId, model } = await generateJson(deps, {
-      runId,
-      job,
-      label: `beat/${key}/${i}`,
-      messages: beatMessages(input),
-      memory,
-      schema: BeatReplySchema,
-      // Only the writer's private explanation can be a refusal. A real player decision still counts.
-      isRefusal: ({ limited }) =>
-        !!context.explicitSources &&
-        typeof limited === "string" &&
-        writerDeclined(limited) &&
-        !matchesSceneBoundary(limited, context.explicitSources),
-      normalize: (reply) => {
-        const beat = normalizeBeatReply(reply, context);
-        if (typeof beat === "string") return beat;
-        return (chapter.kind === "prologue" && prologueProblem(beat, units)) || reply;
+    const read = (reply: BeatReply) => normalizeBeatReply(reply, context) as NormalizedBeat;
+    const { value, connectionId, model, fallback } = await narrateScene(
+      deps,
+      {
+        runId,
+        job,
+        label: `beat/${key}/${i}`,
+        messages: beatMessages(input),
+        memory,
+        schema: BeatReplySchema,
+        // Only the writer's private explanation can be a refusal. A real player decision still counts.
+        isRefusal: ({ limited }) =>
+          !!context.explicitSources &&
+          typeof limited === "string" &&
+          writerDeclined(limited) &&
+          !matchesSceneBoundary(limited, context.explicitSources),
+        normalize: (reply) => {
+          const beat = normalizeBeatReply(reply, context);
+          if (typeof beat === "string") return beat;
+          return (chapter.kind === "prologue" && prologueProblem(beat, units)) || reply;
+        },
+        trimmable,
+        maxTokens: 6000,
+        debugMode,
+        lane: "foreground",
+        signal,
       },
-      trimmable,
-      maxTokens: 6000,
-      debugMode,
-      lane: "foreground",
-      signal,
-    });
+      {
+        world: sceneWorld,
+        node,
+        last,
+        read,
+        marked: !!context.explicitSources,
+        // #3150: a child friend's own story never goes to the fallback connection.
+        childStory: sceneWorld !== run.world,
+      },
+    );
     signal?.throwIfAborted();
-    const scene = normalizeBeatReply(value, context) as NormalizedBeat;
+    const scene = read(value);
     offPlan = !!context.explicitSources && (hasEvidence(value.limited) || !!scene.sexAt?.some((mark) => mark.branch));
     body = {
       places: scene.places,
@@ -1818,7 +1832,7 @@ async function generateBeat(
       ...(scene.cg ? { cg: scene.cg } : {}),
       ...(scene.sexAt ? { sexAt: scene.sexAt } : {}),
     };
-    written = { connectionId, model };
+    written = { connectionId, model, ...(fallback ? { fallback } : {}) };
   }
   const beat: Beat = {
     key,
