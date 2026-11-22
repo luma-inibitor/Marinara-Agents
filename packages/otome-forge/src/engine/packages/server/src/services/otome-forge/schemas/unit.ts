@@ -18,6 +18,7 @@ import type {
   StickerSet,
   Unit,
   BibleBond,
+  FaceNotes,
 } from "../../../../../client/src/features/otome-forge/shared/api-types.js";
 import {
   ALT_FORM_DESC_MAX,
@@ -415,6 +416,19 @@ const defaultUnit = (): Unit => ({
   cutouts: {},
 });
 
+export const FACE_NOTE_MAX = 600;
+
+const FaceNotesSchema: ZodType<FaceNotes> = z.object({
+  restraint: z.string().max(FACE_NOTE_MAX),
+  lines: z.object(
+    Object.fromEntries(FACES.map((face) => [face, z.string().min(1).max(FACE_NOTE_MAX)])) as Record<
+      (typeof FACES)[number],
+      z.ZodString
+    >,
+  ),
+  at: z.string(),
+});
+
 export function normalizeUnit(data: unknown): Unit {
   const unit = readFields<Unit>(
     {
@@ -449,6 +463,7 @@ export function normalizeUnit(data: unknown): Unit {
       kitten: PaintSchema.optional(),
       // #2458: a friend's unit only.
       friend: normalizeFriendBible,
+      faceNotes: FaceNotesSchema.optional(),
     },
     defaultUnit,
     isRecord(data) ? data : undefined,

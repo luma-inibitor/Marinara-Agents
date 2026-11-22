@@ -18,6 +18,7 @@ import type { CapabilityRuntimeHost } from "@marinara-engine/shared";
 import { parseJson } from "@helper-kit/readers";
 import type { CharacterCaption } from "../../../../../client/src/features/otome-forge/shared/api-types.js";
 import { paintsOnExplicitConnection } from "../../../../../client/src/features/otome-forge/shared/content.js";
+import type { ImagePurpose } from "../../../../../client/src/features/otome-forge/shared/image-purpose.js";
 
 /** Whose likeness a look keeps: the fields forgeWrapImageReferenceClient reads to find a reference image. */
 export interface ImageSubject {
@@ -25,6 +26,8 @@ export interface ImageSubject {
   cardId?: string;
   personaId?: string;
   portrait?: string;
+  /** Their base look as painted or installed, on its backdrop: the first likeness for their own looks and portrait. */
+  baseArt?: string;
   /** The last likeness the kit tries, after the card or persona avatar and `portrait` (cgSubjects: their outfit). */
   avatarPath?: string;
   /**
@@ -808,6 +811,10 @@ export function createImageClient({
   async function likeness(client: ImageClient, subject: Omit<ImageSubject, "kind">, method?: string) {
     const cardId = str(subject.cardId);
     const both = (method === "generatePortrait" || method === "generateOutfit") && !subject.oneLikeness;
+    const base = both && !subject.avatarOnly ? forgeLocalAvatarPath(subject.baseArt) : "";
+    const baseImage = base ? await client.cardAvatarImage(base) : null;
+    if (baseImage?.base64 && /^image\//u.test(baseImage.mime))
+      return `data:${baseImage.mime};base64,${baseImage.base64}`;
     if (cardId && !subject.avatarOnly && !cardId.includes("..") && !/[\\/]/u.test(cardId)) {
       try {
         const sprites: unknown = await request(`/api/sprites/${encodeURIComponent(cardId)}`);
@@ -917,22 +924,24 @@ export function drawsAlphaFromTags(row: Record<string, unknown>): boolean {
 }
 
 /**
- * What a picture is, for the connection that paints it (Settings → Images). #2923: `explicit` is scene art painted
- * explicit on the Explicit pictures connection (SH/content.ts paintsOnExplicitConnection, sceneKind).
+ * What a picture is, for the connection that paints it (Settings → Images, and `purposeConnections`). #2923: `explicit`
+ * is scene art painted explicit on the Explicit pictures connection (SH/content.ts paintsOnExplicitConnection, sceneKind).
  */
-export type ImageKind = "background" | "scene" | "explicit" | "art";
+export type ImageKind = "background" | "scene" | "explicit" | "art" | ImagePurpose;
 
 /**
  * The connection that paints a `kind` of picture: a background (a place) or scene art (a story CG, a date's keepsake, a
  * hangout's memento, a photo) by its own choice when one is made, an explicit picture by its own and then scene art's,
- * anything else and an unchosen kind by the image connection. Null for a world played without images: the image
- * connection turns pictures on, never the others.
+ * and each of these then by the `scenes` purpose connection; a purpose (`scenes` for banner, item and tarot art,
+ * `sprites`, `expressions`) by its purpose connection; anything else and an unchosen kind by the image connection. Null
+ * for a world played without images: the image connection turns pictures on, never the others.
  */
 export interface ImageConnections {
   connectionId: string | null;
   backgroundConnectionId?: string;
   sceneConnectionId?: string;
   explicitConnectionId?: string;
+  purposeConnections?: Partial<Record<ImagePurpose, string>>;
 }
 
 export function imageConnectionFor(images: ImageConnections, kind: ImageKind): string | null {
@@ -945,7 +954,9 @@ export function imageConnectionFor(images: ImageConnections, kind: ImageKind): s
         : kind === "explicit"
           ? images.explicitConnectionId || images.sceneConnectionId
           : undefined;
-  return own || images.connectionId;
+  const purpose: ImagePurpose | undefined =
+    kind === "background" || kind === "scene" || kind === "explicit" ? "scenes" : kind === "art" ? undefined : kind;
+  return own || (purpose && images.purposeConnections?.[purpose]) || images.connectionId;
 }
 
 /** #2923: scene art's kind for a picture its writer marked `explicit` or not (SH/content.ts paintsOnExplicitConnection). */
