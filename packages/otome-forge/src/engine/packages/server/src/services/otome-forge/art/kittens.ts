@@ -28,7 +28,7 @@ import { normalizePlayer } from "../schemas/player.js";
 import { readRun, type RunDocuments } from "../schemas/state.js";
 import { normalizeUnit } from "../schemas/unit.js";
 import { queueCutouts, type CutoutDeps } from "./cutout.js";
-import { worldStyle } from "./image-client.js";
+import { imageConnectionFor, worldStyle } from "./image-client.js";
 import {
   imagesOf,
   paintIsLive,
@@ -136,7 +136,7 @@ function paintKitten(
     async check(): Promise<PaintCheck> {
       const run = await readRun(deps.store, runId);
       if (!run || !ours(owedKittens(run).find((kitten) => kitten.owner === owner)?.art)) return "gone";
-      if (run.world.images.connectionId !== connectionId) return "stopped";
+      if (imageConnectionFor(run.world.images, "sprites") !== connectionId) return "stopped";
       if (!options.consent && run.world.images.ask) return "waiting-consent";
       return "paint";
     },
@@ -201,7 +201,7 @@ export function queueKittens(deps: ArtDeps, runId: string, options: KittenQueueO
     for (;;) {
       if (options.active && !options.active()) return;
       const run = await readRun(deps.store, runId);
-      const connectionId = run?.world.images.connectionId;
+      const connectionId = run ? imageConnectionFor(run.world.images, "sprites") : undefined;
       const next = run && connectionId ? owedKittens(run).find((kitten) => !kitten.art) : undefined;
       if (!run || !connectionId || !next || claimedHere.has(next.owner)) return;
       claimedHere.add(next.owner);
@@ -333,7 +333,7 @@ export async function paintKittenNow(
     },
     async () => {
       const { run } = await read();
-      const connectionId = run.world.images.connectionId;
+      const connectionId = imageConnectionFor(run.world.images, "sprites");
       if (!connectionId) throw new OtomeForgeError(503, "This world has no image connection.", "no-connection");
       const at = new Date().toISOString();
       const claimed = await saveArt(deps, runId, owner, (current) => {

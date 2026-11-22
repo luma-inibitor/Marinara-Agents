@@ -59,12 +59,14 @@
 // image rating, or picking Dark romance, needs it (403 `age-gate`), lowering never does, and every stored content goes
 // through enforceContent, so a limit that cannot apply is always a Line.
 import { z } from "zod";
-import type {
-  PlayerCreation,
-  Presentation,
-  RunView,
-  Unit,
+import {
+  LOOK_FRAMINGS,
+  type PlayerCreation,
+  type Presentation,
+  type RunView,
+  type Unit,
 } from "../../../../../client/src/features/otome-forge/shared/api-types.js";
+import { IMAGE_PURPOSES } from "../../../../../client/src/features/otome-forge/shared/image-purpose.js";
 import { LIS_MAX, LIS_MIN } from "../../../../../client/src/features/otome-forge/shared/cast.js";
 import {
   MC_NAME_MAX,
@@ -254,6 +256,10 @@ const SettingsBody = z.object({
       style: ImageStyleSchema.optional(),
       sideSprites: z.boolean().optional(),
       nameKnownCharacters: z.boolean().optional(),
+      lookFraming: z.enum(LOOK_FRAMINGS).optional(),
+      purposeConnections: z
+        .object(Object.fromEntries(IMAGE_PURPOSES.map((purpose) => [purpose, z.string().min(1).max(200).optional()])))
+        .optional(),
     })
     .optional(),
   connections: ConnectionsSchema.optional(),

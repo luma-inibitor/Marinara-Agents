@@ -82,7 +82,7 @@ import {
 } from "../../../../../client/src/features/otome-forge/shared/wish.js";
 import { cgReferences, cgSubjects, outfitCutouts, warnUnmatched } from "../art/cg.js";
 import { viewCutouts } from "../art/cutout.js";
-import { worldStyle, type ImageSubject, type PaintedImage } from "../art/image-client.js";
+import { imageConnectionFor, type ImageSubject, type PaintedImage, worldStyle } from "../art/image-client.js";
 import { addOutfit, bannerArtOwner, dressForMemoryBanner, itemArtOwner, lookWearer } from "../art/outfits.js";
 import {
   imagesOf,
@@ -607,7 +607,7 @@ async function writeBanner(
 ): Promise<Banner> {
   const { key, createdAt: at } = planned;
   const ids = (list: Item[]) => list.map((item) => item.id);
-  const imageConnection = world.images.connectionId;
+  const imageConnection = imageConnectionFor(world.images, "scenes");
   const wait = world.images.ask || options.review;
   const banner: Banner = {
     ...planned,
@@ -1166,7 +1166,7 @@ function paintBanner(
         await save(featured.art);
         return "gone";
       }
-      if (world.images.connectionId !== connectionId) return "stopped";
+      if (imageConnectionFor(world.images, "scenes") !== connectionId) return "stopped";
       if (!options.consent && world.images.ask) return "waiting-consent";
       return "paint";
     },
@@ -1216,7 +1216,7 @@ export async function paintBannerArtNow(
       if (!painted && current.art?.state === "ready") return bannerArtView(runId, current);
       const world = await deps.store.readDoc(worldId(runId), normalizeWorld);
       if (!world) throw runNotFound();
-      const connectionId = world.images.connectionId;
+      const connectionId = imageConnectionFor(world.images, "scenes");
       if (!connectionId) throw new OtomeForgeError(503, "This world has no image connection.", "no-connection");
       const at = new Date().toISOString();
       const saved = await updateIfChanged(

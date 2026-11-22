@@ -25,7 +25,7 @@ import { normalizeState } from "../schemas/state.js";
 import { normalizeUnit } from "../schemas/unit.js";
 import { normalizeWorld } from "../schemas/world.js";
 import { cutoutView, queueCutouts, type CutoutClient } from "./cutout.js";
-import { worldStyle } from "./image-client.js";
+import { imageConnectionFor, worldStyle } from "./image-client.js";
 import type { ItemArtDeps, ItemPaintOptions } from "./outfits.js";
 import {
   imagesOf,
@@ -147,7 +147,7 @@ async function paintFigurine(
         deps.store.readDoc(worldId(runId), normalizeWorld),
       ]);
       if (!unit || !world || unit.figurine?.state !== "pending" || unit.figurine.at !== at) return "gone";
-      if (world.images.connectionId !== connectionId) return "stopped";
+      if (imageConnectionFor(world.images, "sprites") !== connectionId) return "stopped";
       if (!consent && world.images.ask) return "waiting-consent";
       return "paint";
     },
@@ -185,7 +185,7 @@ export async function queueFigurineArt(
   { debugMode, review }: ItemPaintOptions,
 ): Promise<Unit | null> {
   const world = await deps.store.readDoc(worldId(runId), normalizeWorld);
-  const connectionId = world?.images.connectionId;
+  const connectionId = world ? imageConnectionFor(world.images, "sprites") : undefined;
   if (!world || !connectionId || !activeOf(deps)()) return null;
   const release = startPaint(runId, figurineOwner(li));
   if (!release) return null;
@@ -246,7 +246,7 @@ export async function paintFigurineNow(
       }
       const world = await deps.store.readDoc(worldId(runId), normalizeWorld);
       if (!world) throw notFound("Otome Hearth story");
-      const connectionId = world.images.connectionId;
+      const connectionId = imageConnectionFor(world.images, "sprites");
       if (!connectionId) throw new OtomeForgeError(503, "This world has no image connection.", "no-connection");
       const at = new Date().toISOString();
       const claimed = await updateIfChanged(deps.store, unitTarget(runId, li), normalizeUnit, (current) => {
