@@ -48,6 +48,10 @@ catalog build requires.
 
 ## Rebuild `luma/staging`
 
+A nightly job on the Docker host does all of this on its own, in a separate sync clone: it rebuilds only when
+upstream moved or a patch changed, validates, pushes, and installs the new versions. Its hand-off sessions
+follow "After an upstream sync" below.
+
 ```sh
 tools/fork/rebuild.sh          # on the current staging
 tools/fork/rebuild.sh --sync   # first move staging to upstream/staging and rebase every patch
