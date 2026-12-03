@@ -8034,7 +8034,6 @@ export function faceNotesMessages({ world, unit }: FaceNotesInput): OtomeMessage
           register: bible.voice.register,
           careLanguage: bible.voice.careLanguage,
           angerStyle: bible.voice.angerStyle,
-          samples: bible.voice.samples,
         },
       })
     : unit.identityLine;
