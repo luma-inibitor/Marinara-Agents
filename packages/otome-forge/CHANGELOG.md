@@ -1,5 +1,9 @@
 # Otome Hearth release notes
 
+## 0.59.2-luma.1 — 2026-12-05
+
+- Fork build of Otome Hearth 0.59.1 with these fixes: Looks and portraits keep the installed base sprite as their likeness, looks follow a framing setting, each kind of picture can have its own connection, and expression edits follow how each love interest shows a feeling. The story reader's header no longer flickers each time the text advances on a phone. The personality quiz asks about who leads and who yields in pairs, and a love interest who takes charge now matches a player who likes to give it up. A new admin route swaps pictures in a story while the Engine runs, so hand-made sprites install without a restart. A story can give its stickers its own art style in place of the anime chibi look. A scene the narration model refuses or cuts short, such as a sex scene that stops at the threshold, is written again on a fallback connection set per story, and every scene logs which connection wrote it.
+
 ## 0.59.1 — 2026-12-05
 
 - A side character who matches one of your character cards with an empty Appearance now gets a look written for them, as other side characters do, and their sprite is painted from that look, named when they are a known character. Before, their sprite's prompt described nobody, so the picture showed someone else. The card's picture is still sent as a reference when it has one. For a side character painted before this update, Repaint writes their look first (1 Messages call).
