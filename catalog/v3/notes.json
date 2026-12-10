@@ -746,6 +746,12 @@
     "otome-forge": {
       "versions": [
         {
+          "version": "0.71.1-luma.1",
+          "date": "2026-12-10",
+          "notes": "- Fork build of Otome Hearth 0.71.0 with these fixes: Looks and portraits keep the installed base sprite as their likeness, looks follow a framing setting, each kind of picture can have its own connection, and expression edits follow how each love interest shows a feeling. The story reader's header no longer flickers each time the text advances on a phone. The personality quiz asks about who leads and who yields in pairs, and a love interest who takes charge now matches a player who likes to give it up. A new admin route swaps pictures in a story while the Engine runs, so hand-made sprites install without a restart. A story can give its stickers its own art style in place of the anime chibi look. A scene the narration model refuses or cuts short, such as a sex scene that stops at the threshold, is written again on a fallback connection set per story, and every scene logs which connection wrote it.",
+          "highlight": false
+        },
+        {
           "version": "0.71.0",
           "date": "2026-12-09",
           "notes": "- People now change with the story. When an arc ends and you choose how the story goes on, the story first asks, in 1 call on the Planning connection, whether that arc left a lasting change in each love interest and in you, for better or for worse. Whoever changed has those parts of their bible rewritten, their look included, and the story follows the new bible from the next arc on. Nothing announces it: read who they are now in Your cast. Pictures already painted stay as they are, and the story keeps the old text of every part that changed.",
@@ -858,12 +864,6 @@
           "date": "2026-12-05",
           "notes": "- A side character who matches one of your character cards with an empty Appearance now gets a look written for them, as other side characters do, and their sprite is painted from that look, named when they are a known character. Before, their sprite's prompt described nobody, so the picture showed someone else. The card's picture is still sent as a reference when it has one. For a side character painted before this update, Repaint writes their look first (1 Messages call).",
           "highlight": false
-        },
-        {
-          "version": "0.59.0",
-          "date": "2026-12-05",
-          "notes": "- A story can have a single love interest: setup now takes one to five love interests instead of two to five.\n- With one love interest, they lead every main chapter, and the chapter planner adds no second love interest whose goals get in the way. **Meet someone new** can still bring in more, and once there are two, chapters plan as before.\n- With one love interest, the His Wardrobe banner's 4★s are more looks for them, in place of looks for the others.\n- A side character's look no longer asks for adult features. A side character who is a child is now drawn as a child, and their sprite is always painted safe for work, whatever the story's image rating. Everyone else's sprite is painted as before. A side character's look written before this update is written again the next time you paint or repaint their sprite or review its prompt (1 Messages call for each of them).",
-          "highlight": true
         }
       ]
     },
@@ -1156,6 +1156,12 @@
     "slurp2": {
       "versions": [
         {
+          "version": "0.4.34-luma.4",
+          "date": "2026-12-10",
+          "notes": "- Fork build of Slurp 0.4.33 with these fixes: Half of locked posts keep their scene, and the spicy kind no longer repeats back to back. The overused-opener check reads every recent post, locked ones included. Two posts written close together no longer get the same details. A card's likes and hobbies reach every post, and section headings are no longer read as facts. Quiet days are one line in the recent-activity list, so real activity fills it. The card's core in every brief is about four times longer. Creators choose each automatic post's idea from their whole card, and a new setting sets the locked share. Pictures send references only for the people in them.",
+          "highlight": false
+        },
+        {
           "version": "0.4.33",
           "date": "2026-12-03",
           "notes": "- Linked Marinara card outfits join Slurp’s photo rotation and Guided picker. In Creator settings, you can follow a chat’s wardrobe for new photos.\n- Requires Marinara Engine 2.5.3 with Capability API 1.842.",
@@ -1267,12 +1273,6 @@
           "version": "0.4.15",
           "date": "2026-11-01",
           "notes": "- Slurp can tell Long-Term Memory what is true about your Creators, so chats know it too. A new \"Tell Long-Term Memory about your Creators\" switch in Backstage (Engine link) is off by default. From then on, facts you write or promote, couples and friendships between Creators, and how storylines end become memories. Nothing from fans or DM threads is sent. Turning it on asks whether to turn on Long-Term Memory's \"Other Agents can add memories\" when that is off.\n- Slurp's own facts no longer come back to Creators as memories, so they are not told twice.",
-          "highlight": false
-        },
-        {
-          "version": "0.4.14",
-          "date": "2026-10-31",
-          "notes": "- Fixed: nude and explicit pictures showed everyday clothes. A post at the nudity or explicit level (after access and intent) now picks only intimate wardrobe looks (lingerie, swimwear, a towel, nude and similar by name, summary, description or tag), never falls back to an everyday look, and the writer may return no look.\n- At those levels the writer is told the outfit is nothing or only what the scene needs, the Creator's usual wardrobe note is not a fallback, and an outfit of \"nothing\" adds no `Wearing` line to the picture prompt. Clothed and suggestive posts are unchanged.",
           "highlight": false
         }
       ]
