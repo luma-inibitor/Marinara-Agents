@@ -33,7 +33,7 @@ import {
 } from "../../modules/feed/slp-post-sequence.js";
 
 export function createFeedPostStorage1(context: SlurpStorageContext) {
-  const { db, mutateCreatorStateNow } = context;
+  const { db, settingsStore, mutateCreatorStateNow } = context;
   const storage = {
     async listPosts(options: { limit?: number; since?: string } = {}): Promise<SlpPost[]> {
       const limit = Math.max(1, Math.min(300, Math.floor(options.limit ?? 120)));
