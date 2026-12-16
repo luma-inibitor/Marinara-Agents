@@ -11,7 +11,8 @@ import { clientOf } from "../art/cutout.js";
 import { GALLERY_REF_PREFIX, galleryRefIds, loopbackBaseUrl, withEngineLocalAuth } from "../art/image-client.js";
 import { OtomeForgeError, parseBody, runParam, type OtomeRouter, type RouteDeps } from "../http.js";
 import { ID_PREFIX, RUN_DOC_KINDS, runDocTarget, type RunDocKind } from "../ids.js";
-import { isRecord, wornLookUrl } from "../schemas/common.js";
+import { isRecord } from "@helper-kit/readers";
+import { wornLookUrl } from "../schemas/common.js";
 import { normalizeUnit } from "../schemas/unit.js";
 
 const SWAPS_MAX = 200;
