@@ -9,7 +9,8 @@ import type { DB } from "../../../db/connection.js";
 import { and, eq } from "../../../db/file-query.js";
 import { slpCreatorPreparedPosts } from "../../../db/schema/slurp.js";
 import { createSlurpStorage } from "../slp-storage.js";
-import { parseRecord, type SlpCreatorPreparedPostPayload } from "../../modules/records/slp-storage-model.js";
+import { parseRecord } from "@helper-kit/readers";
+import type { SlpCreatorPreparedPostPayload } from "../../modules/records/slp-storage-model.js";
 import type { SlurpIdeaHistoryEntry } from "../../modules/feed/slp-post-ideation.js";
 
 /** One post's idea from its stored metadata, or null when it carries neither an idea nor a beat. */

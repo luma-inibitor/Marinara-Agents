@@ -9,7 +9,7 @@
 import type { DB } from "../../../db/connection.js";
 import { createCharactersStorage } from "../../../lib/host-characters-storage.js";
 import type { SlpAccount, SlpIdentityDisclosure } from "../../../../../shared/src/slp/slp-social.types.js";
-import { parseRecord } from "../../modules/creators/slp-public-support.js";
+import { parseNestedRecord } from "../../modules/creators/slp-public-support.js";
 import type { SlurpIdeationCard } from "../../modules/feed/slp-post-ideation.js";
 
 const text = (value: unknown) => (typeof value === "string" ? value : "");
@@ -25,8 +25,8 @@ export async function readSlurpIdeationCard(
   if (source.kind === "character") {
     const row = await characters.getById(source.entityId);
     if (!row) return null;
-    const data = parseRecord(row.data);
-    const extensions = parseRecord(data.extensions);
+    const data = parseNestedRecord(row.data);
+    const extensions = parseNestedRecord(data.extensions);
     return {
       description: text(data.description),
       personality: text(data.personality),
