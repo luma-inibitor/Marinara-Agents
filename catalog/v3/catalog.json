@@ -43,9 +43,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/2d-avatars.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/2d-avatars.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/2d-avatars-0.1.2.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/2d-avatars-0.1.2.zip",
         "sha256": "d643d1f6f2a86a6815192580fdb3dce746bd8d7e98d2b260f6477ad167ab0e46",
         "bytes": 2166
       },
@@ -92,9 +92,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/3d-avatars.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/3d-avatars.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/3d-avatars-0.1.2.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/3d-avatars-0.1.2.zip",
         "sha256": "e6a628cf9722768737db5a992b17bca6476fb576d6dff5e73d7a53a57ef3c72c",
         "bytes": 1146
       },
@@ -171,9 +171,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/eightball.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/eightball.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/eightball-1.0.9.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/eightball-1.0.9.zip",
         "sha256": "95cf6b5429708e86b2e1f8d2dc99d63f2d3d8e5143b166f4e940554fdd6827f5",
         "bytes": 73549
       },
@@ -213,9 +213,9 @@
         "restartRequired": false
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/background.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/background.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/background-1.0.3.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/background-1.0.3.zip",
         "sha256": "c81a75a054570afb6fa6abf3da0b1c9570737afafbecb1172e4f0cb2b23f9fe4",
         "bytes": 1433
       },
@@ -267,9 +267,9 @@
         "restartRequired": false
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/beholder.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/beholder.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/beholder-1.4.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/beholder-1.4.0.zip",
         "sha256": "123fd16080bec298d10a070a1fdca9533be1804d426d0f792ca4ee2bd3e4458e",
         "bytes": 465941
       },
@@ -344,9 +344,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/blackjack.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/blackjack.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/blackjack-1.0.5.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/blackjack-1.0.5.zip",
         "sha256": "ee3f63ecfe215d0bb7586063272bfd6cbc142d0ab001e12fad6e8cd0c6d5fb3d",
         "bytes": 54347
       },
@@ -421,9 +421,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/conversation-calls.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/conversation-calls.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/conversation-calls-1.6.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/conversation-calls-1.6.0.zip",
         "sha256": "96c52bc89ee6bb5efe62511b80c53a908c2d10ce6ac1f3e66e53311704e3e327",
         "bytes": 579556
       },
@@ -463,9 +463,9 @@
         "restartRequired": false
       },
       "category": "writer",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/card-evolution-auditor.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/card-evolution-auditor.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/card-evolution-auditor-1.0.4.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/card-evolution-auditor-1.0.4.zip",
         "sha256": "7f87bbd621c179596302ee77bacc078fdcd5edac10aa80f427e32146b7503e33",
         "bytes": 1532
       },
@@ -513,9 +513,9 @@
         }
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/character-tracker.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/character-tracker.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/character-tracker-1.2.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/character-tracker-1.2.0.zip",
         "sha256": "7ed0de34cf9e652da487b7e33ce2bb8e22a105cfd0ffb018ce8419c627befecb",
         "bytes": 2163
       },
@@ -588,9 +588,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/chess.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/chess.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/chess-1.0.9.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/chess-1.0.9.zip",
         "sha256": "6ce6f7d32442029a2af6c8b5d19bc8cc11073ec7b4877b3dfd11ec75cb982d3e",
         "bytes": 82875
       },
@@ -630,9 +630,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/combat.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/combat.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/combat-1.0.3.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/combat-1.0.3.zip",
         "sha256": "9da6690edaa65f3f54e3a16489ef9780085c630008482e33592c7b6c748f2e82",
         "bytes": 1603
       },
@@ -672,9 +672,9 @@
         "restartRequired": false
       },
       "category": "writer",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/continuity.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/continuity.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/continuity-1.0.3.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/continuity-1.0.3.zip",
         "sha256": "6497e660349e9a9a5b18f1d1c0666d0284f71bdfe8ae2e8a34582b7241b6cdae",
         "bytes": 1555
       },
@@ -722,9 +722,9 @@
         }
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/custom-tracker.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/custom-tracker.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/custom-tracker-1.2.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/custom-tracker-1.2.0.zip",
         "sha256": "e54f7faea45a985bc37e0f8e44f92a20aca3577b7d182518ab263ad2defbcc8a",
         "bytes": 1693
       },
@@ -764,9 +764,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/cyoa.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/cyoa.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/cyoa-1.0.4.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/cyoa-1.0.4.zip",
         "sha256": "36b11d7ecfff9cb9c2266352381e24a909c6b0163cb5ec3aeffa3784a39a2c86",
         "bytes": 1446
       },
@@ -806,9 +806,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/echo-chamber.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/echo-chamber.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/echo-chamber-1.0.2.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/echo-chamber-1.0.2.zip",
         "sha256": "e78f4d13e6da36deae79dd6d0f6f4396e1bad8c75935b4cb41ffee4189a93520",
         "bytes": 2429
       },
@@ -848,9 +848,9 @@
         "restartRequired": false
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/expression.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/expression.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/expression-1.0.6.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/expression-1.0.6.zip",
         "sha256": "eef50911eedf43a9c45afa2f92e2f4f435edaa5a6ee139576b990a33035a08fe",
         "bytes": 1820
       },
@@ -2487,9 +2487,9 @@
         ]
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/gacha-forge.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/gacha-forge.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/gacha-forge-1.29.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/gacha-forge-1.29.0.zip",
         "sha256": "a50fd30df5fe2a934b15396278a2387dce69b1dd736c0b891c0f3f3203fe785d",
         "bytes": 9192398
       },
@@ -2529,9 +2529,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/haptic.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/haptic.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/haptic-1.0.5.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/haptic-1.0.5.zip",
         "sha256": "f1049e5beefe1bf08e3cb30de158f70439330477e6e4cc86b3329fe9123b5de5",
         "bytes": 2076
       },
@@ -2571,9 +2571,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/illustrator.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/illustrator.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/illustrator-1.0.4.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/illustrator-1.0.4.zip",
         "sha256": "d9d11c5edc32fb31206b2b43514aaa2c888697f205f1a4a33d19a2facbf3d529",
         "bytes": 3173
       },
@@ -2613,9 +2613,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/html.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/html.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/html-1.0.3.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/html-1.0.3.zip",
         "sha256": "3d4ba384cb25e051525d31f352c32f4bd4fa37d299f2b18c3091b78e5f29fbce",
         "bytes": 1569
       },
@@ -2663,9 +2663,9 @@
         }
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/inventory-tracker.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/inventory-tracker.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/inventory-tracker-1.3.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/inventory-tracker-1.3.0.zip",
         "sha256": "158ca8229458e6ab5d9d5c7de819d329c1aa8fae10631d12b1d29f204dbb66f4",
         "bytes": 2042
       },
@@ -2705,9 +2705,9 @@
         "restartRequired": false
       },
       "category": "writer",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/knowledge-retrieval.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/knowledge-retrieval.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/knowledge-retrieval-1.0.4.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/knowledge-retrieval-1.0.4.zip",
         "sha256": "e0121d6ed27128ca999504cb0ed31e4e2b7557e2dcff7b9446eaeb73735d9e50",
         "bytes": 1368
       },
@@ -2747,9 +2747,9 @@
         "restartRequired": false
       },
       "category": "writer",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/knowledge-router.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/knowledge-router.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/knowledge-router-1.0.4.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/knowledge-router-1.0.4.zip",
         "sha256": "49b41722c402c91dbfe776f3e87ec8022de0a4553ea2b421d7191dde72a08921",
         "bytes": 1446
       },
@@ -2998,9 +2998,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/long-term-memory.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/long-term-memory.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/long-term-memory-1.8.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/long-term-memory-1.8.0.zip",
         "sha256": "7cb27188ec82dca72b3606bdbcb3e1a7ff19ea4b9fdc8be23c745336087bf577",
         "bytes": 3708195
       },
@@ -3040,9 +3040,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/lorebook-keeper.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/lorebook-keeper.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/lorebook-keeper-1.0.6.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/lorebook-keeper-1.0.6.zip",
         "sha256": "22133154155984d5639014709db53609fe4e0240cfe42e3794fd6e262617fe36",
         "bytes": 2202
       },
@@ -3110,9 +3110,9 @@
         "restartRequired": true
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/memory-nag.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/memory-nag.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/memory-nag-1.3.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/memory-nag-1.3.0.zip",
         "sha256": "c154759072789759ee5f9efbbfe701e512690402aa8a0fd18d0f314dcecef5a3",
         "bytes": 177441
       },
@@ -3152,9 +3152,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/spotify.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/spotify.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/spotify-1.0.4.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/spotify-1.0.4.zip",
         "sha256": "1256d971457b1ca9ae8744459ec9a851f68a87ed1241b7cbb63e1f068d1999dd",
         "bytes": 3000
       },
@@ -3194,9 +3194,9 @@
         "restartRequired": false
       },
       "category": "writer",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/director.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/director.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/director-1.0.3.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/director-1.0.3.zip",
         "sha256": "3e364ccdad2360f5663bc659c21647372b39463eeae99b81203c82174ccab838",
         "bytes": 1415
       },
@@ -3323,9 +3323,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/noodle.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/noodle.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/noodle-1.8.1.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/noodle-1.8.1.zip",
         "sha256": "7fa2dbfb5c2a561542be51a1579f0e8b8b848d81dd43165a65273bc11e0e6f9c",
         "bytes": 1291400
       },
@@ -3344,7 +3344,7 @@
         },
         "id": "otome-forge",
         "name": "Otome Hearth",
-        "version": "0.83.5",
+        "version": "0.83.6-luma.1",
         "description": "An otome game in its own Home tab, made from your own characters: love interests who remember what you chose, their messages to you, dates and mini-games, and wishes for outfits and memories paid for only with Starlight you earn. Install it, restart Marinara Engine when prompted, then open Home → Otome Hearth.",
         "engine": {
           "min": "2.5.1",
@@ -3402,13 +3402,13 @@
           },
           {
             "path": "server.mjs",
-            "sha256": "523bfbc2fdfbf035409cd2e9f840b6df79ef62210b00b52439b2bde87477f0c5",
-            "bytes": 1017264
+            "sha256": "4c7460c1887d8ae1841312e39a7e28ed606a25c4c584ef5764613771d6cc9c33",
+            "bytes": 1038685
           },
           {
             "path": "client.js",
-            "sha256": "f5913b09ce91e29ca8a85307e065a201958c6c774bd89de8b99e78ffec5bae39",
-            "bytes": 1835573
+            "sha256": "32180ac75bf51769ec0b43febe6a9536daca53c9c6eaca239e18c7c22e39846a",
+            "bytes": 1836511
           },
           {
             "path": "otome-hearth-icon.png",
@@ -3535,11 +3535,11 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/otome-forge.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/otome-forge.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/otome-forge-0.83.5.zip",
-        "sha256": "c85331efb2a150b1748317472be1f6bfc2f61819c01117b990d3d5d22dfd6a89",
-        "bytes": 3925086
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/otome-forge-0.83.6-luma.1.zip",
+        "sha256": "bb4dfb83f90871d69fdca4d54dca145da370a65d0047335c6a70e9c35b3d67be",
+        "bytes": 3947452
       },
       "documentationUrl": "https://github.com/Pasta-Devs/Marinara-Agents/blob/main/packages/otome-forge/README.md"
     },
@@ -3585,9 +3585,9 @@
         }
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/persona-stats.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/persona-stats.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/persona-stats-1.2.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/persona-stats-1.2.0.zip",
         "sha256": "70f7795a1a15c4ccc258e8e1d330a5126411458d8185b8343a395b6da3b04682",
         "bytes": 2144
       },
@@ -3662,9 +3662,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/poker.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/poker.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/poker-1.0.9.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/poker-1.0.9.zip",
         "sha256": "6325a5aa98b802f8043f77e776f70e805a5e1da2971d024ef505712b8d720722",
         "bytes": 63592
       },
@@ -3714,9 +3714,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/procedural-music.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/procedural-music.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/procedural-music-0.1.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/procedural-music-0.1.0.zip",
         "sha256": "6271638900fa4395aef9c320676ac967b443ad3f84f29fefb7c1246cf5bd9103",
         "bytes": 29103
       },
@@ -3756,9 +3756,9 @@
         "restartRequired": false
       },
       "category": "writer",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/prose-guardian.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/prose-guardian.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/prose-guardian-1.0.3.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/prose-guardian-1.0.3.zip",
         "sha256": "3cc07250d28a1d902c1f09a00f7007e987f5e5c2bdcbaad3ead0f6ab55d867d9",
         "bytes": 1517
       },
@@ -3935,10 +3935,10 @@
         "restartRequired": true
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/quartermaster.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/quartermaster.png",
       "documentationUrl": "https://github.com/Pasta-Devs/Marinara-Agents/blob/main/packages/quartermaster/README.md",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/quartermaster-0.3.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/quartermaster-0.3.0.zip",
         "sha256": "acb3784ec945109bbb3ab17b13cf06d69dd78f0eaef208ad35ccc09adb0695b6",
         "bytes": 569449
       }
@@ -3977,9 +3977,9 @@
         "restartRequired": false
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/quest.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/quest.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/quest-1.0.5.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/quest-1.0.5.zip",
         "sha256": "d14d89a105a0f235c7b813366acccbd7049eb3b1ffd5b6815b691ec97225fa8e",
         "bytes": 3000
       },
@@ -4096,9 +4096,9 @@
         "restartRequired": true
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/relationship-tracker.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/relationship-tracker.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/relationship-tracker-0.9.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/relationship-tracker-0.9.0.zip",
         "sha256": "a935b2251ccb550a1a2af363bb993f553097cadab686cd89098a45f23dae99ee",
         "bytes": 263864
       },
@@ -4173,9 +4173,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/rock-paper-scissors.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/rock-paper-scissors.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/rock-paper-scissors-1.0.9.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/rock-paper-scissors-1.0.9.zip",
         "sha256": "50c8293acc1162648524891c8b8e0eae397aba6f54c9882ba038fd02ca51ef93",
         "bytes": 40794
       },
@@ -4566,9 +4566,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/saucelings.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/saucelings.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/saucelings-0.23.3.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/saucelings-0.23.3.zip",
         "sha256": "24b188f4fff1b793ba6826befe7dba4d9e981f5404d06bc9b99dae7fab5b7d6d",
         "bytes": 824008
       },
@@ -4587,7 +4587,7 @@
         },
         "id": "slurp2",
         "name": "Slurp",
-        "version": "0.7.1",
+        "version": "0.7.2-luma.1",
         "description": "A private social app for your characters. Turn characters and personas into Creators, post public or locked photos, and watch a simulated audience follow, subscribe, unlock, comment, and message them. By default, it is tuned for an adult experience. Install it, restart Marinara Engine when prompted, then open Home → Slurp.",
         "localizations": {
           "de": {
@@ -4656,13 +4656,13 @@
           },
           {
             "path": "server.mjs",
-            "sha256": "a7bd9db4b63f0c2c2160275bdeac637289a64feda25d5edafa4b45cc60bdbf08",
-            "bytes": 2174299
+            "sha256": "9b84215bde3b165dc36325fb408a88efdab63be0cd90c329ab0fbfe5eac252aa",
+            "bytes": 2198822
           },
           {
             "path": "client.js",
-            "sha256": "67b6c7cb5228ce81c13d1d0aba8dcf7235f1ab0d2810285e463567384839bb6d",
-            "bytes": 3066836
+            "sha256": "7bf85172302cf663468236440802b8d80c37782db640757d4f8fc5c8d7633362",
+            "bytes": 3069479
           },
           {
             "path": "slurp2-logo.png",
@@ -4718,11 +4718,11 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/slurp2.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/slurp2.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/slurp2-0.7.1.zip",
-        "sha256": "3e18301a91f73aee94ddbe5bff9ab134a9b0bd8d996c56f7756364cc00efa172",
-        "bytes": 6319757
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/slurp2-0.7.2-luma.1.zip",
+        "sha256": "111c76a4478117669c3323268d46e0e7c9532c845f17887788f3f3527ddcbeeb",
+        "bytes": 6346930
       },
       "documentationUrl": "https://github.com/Pasta-Devs/Marinara-Agents/blob/main/packages/slurp2/README.md"
     },
@@ -4823,9 +4823,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/story-writer.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/story-writer.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/story-writer-0.10.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/story-writer-0.10.0.zip",
         "sha256": "fb8b3d42fc602ad85c8d944509a045fc23cb7c7d88d8f581792879837e80dfd9",
         "bytes": 693213
       },
@@ -4865,9 +4865,9 @@
         "restartRequired": false
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/storyboard.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/storyboard.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/storyboard-1.1.6.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/storyboard-1.1.6.zip",
         "sha256": "126c32600cb3d98101f01e2d74a358f47250bb11b1403f5be79cadc07247f6f6",
         "bytes": 17718
       },
@@ -4943,9 +4943,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/tic-tac-toe.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/tic-tac-toe.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/tic-tac-toe-1.0.9.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/tic-tac-toe-1.0.9.zip",
         "sha256": "aad004095f5a2e4f74568558499b4a5787dfddbeb4256e2f2df2ea000d728d9e",
         "bytes": 36666
       },
@@ -5018,9 +5018,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/uno.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/uno.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/uno-1.0.9.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/uno-1.0.9.zip",
         "sha256": "d802e440801514e650cdddfc9fb05704a8c1cdb55f37d6e48c852b2299aeeef8",
         "bytes": 62950
       },
@@ -5096,9 +5096,9 @@
         "restartRequired": true
       },
       "category": "misc",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/wordle.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/wordle.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/wordle-1.1.4.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/wordle-1.1.4.zip",
         "sha256": "10d2dc941615897d641de2d70bbfd5b6896b8b7a46ed9efcb6373ad4dd55a333",
         "bytes": 102390
       },
@@ -5175,9 +5175,9 @@
         "restartRequired": true
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/hierarchical-maps.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/hierarchical-maps.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/hierarchical-maps-1.9.1.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/hierarchical-maps-1.9.1.zip",
         "sha256": "752a6043d59fb2bc8e784d967e08619b485c19fd0a153eaebe9fd9b376455638",
         "bytes": 581892
       },
@@ -5225,9 +5225,9 @@
         }
       },
       "category": "tracker",
-      "iconUrl": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artwork/agent-covers/world-state.png",
+      "iconUrl": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artwork/agent-covers/world-state.png",
       "artifact": {
-        "url": "https://raw.githubusercontent.com/Pasta-Devs/Marinara-Agents/main/artifacts/world-state-1.2.0.zip",
+        "url": "https://raw.githubusercontent.com/luma-inibitor/Marinara-Agents/luma/staging/artifacts/world-state-1.2.0.zip",
         "sha256": "281336457050e89aeb2ae9f8f5446618427b38f347d040827401f9de984df1be",
         "bytes": 1952
       },

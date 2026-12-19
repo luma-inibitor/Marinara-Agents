@@ -854,6 +854,12 @@
     "otome-forge": {
       "versions": [
         {
+          "version": "0.83.6-luma.1",
+          "date": "2026-12-19",
+          "notes": "- Fork build of Otome Hearth 0.83.5 with these fixes: Looks and portraits keep the installed base sprite as their likeness, looks follow a framing setting, each kind of picture can have its own connection, and expression edits follow how each love interest shows a feeling. The story reader's header no longer flickers each time the text advances on a phone. The personality quiz asks about who leads and who yields in pairs, and a love interest who takes charge now matches a player who likes to give it up. A new admin route swaps pictures in a story while the Engine runs, so hand-made sprites install without a restart. A story can give its stickers its own art style in place of the anime chibi look. A scene the narration model refuses or cuts short, such as a sex scene that stops at the threshold, is written again on a fallback connection set per story, and every scene logs which connection wrote it.",
+          "highlight": false
+        },
+        {
           "version": "0.83.5",
           "date": "2026-12-19",
           "notes": "- Export Bibles saves the cast file again in Safari and Chrome. (#3017)",
@@ -965,12 +971,6 @@
           "version": "0.76.4",
           "date": "2026-12-15",
           "notes": "- Accepting a friend's invitation to hang out in Messages no longer reloads the page on an iPhone in a story that has been to many places. The invitation opens Plan a hangout with \"they choose\" already picked. That card's glow, together with the shadow under each of the story's place icons, made the iPhone give every one of the story's places its own graphics layer, and a card lifting under your finger did the same for a moment. The story's place icons no longer cast that shadow, and a card now lifts without the cost. Picking \"they choose\" yourself in Plan a hangout from the Album had the same problem and is fixed too.",
-          "highlight": true
-        },
-        {
-          "version": "0.76.3",
-          "date": "2026-12-14",
-          "notes": "- Plan a hangout no longer reloads the page on an iPhone in a story that has been to many places. Each of the story's own places in its Where list drew its icon on blurred glass, and every blur took graphics memory: a story with 400 places ran out. Those icons now sit on a solid circle. Photo Shoot's list of places gets the same fix.",
           "highlight": true
         }
       ]
@@ -1298,6 +1298,12 @@
     "slurp2": {
       "versions": [
         {
+          "version": "0.7.2-luma.1",
+          "date": "2026-12-19",
+          "notes": "- Fork build of Slurp 0.7.1 with these fixes: Half of locked posts keep their scene, and the spicy kind no longer repeats back to back. The overused-opener check reads every recent post, locked ones included. Two posts written close together no longer get the same details. A card's likes and hobbies reach every post, and section headings are no longer read as facts. Quiet days are one line in the recent-activity list, so real activity fills it. The card's core in every brief is about four times longer. Creators choose each automatic post's idea from their whole card, and a new setting sets the locked share. Pictures send references only for the people in them.",
+          "highlight": false
+        },
+        {
           "version": "0.7.1",
           "date": "2026-12-18",
           "notes": "- Changed: Slurp's background work (automatic refreshes and posts, the audience, messages and follow-ups, the world clock, payment recovery and the automatic purge) no longer uses the Engine's web server. The automatic refresh asks Slurp's own refresh route directly, and everything stops through Slurp's own cleanup when Slurp is turned off or Marinara closes. No behaviour changes. (#3004)",
@@ -1409,12 +1415,6 @@
           "version": "0.4.33",
           "date": "2026-12-03",
           "notes": "- Linked Marinara card outfits join Slurp’s photo rotation and Guided picker. In Creator settings, you can follow a chat’s wardrobe for new photos.\n- Requires Marinara Engine 2.5.3 with Capability API 1.842.",
-          "highlight": false
-        },
-        {
-          "version": "0.4.32",
-          "date": "2026-12-01",
-          "notes": "- Added: Backstage → Publishing → Background generation hours. Choose up to five daily ranges for automatic text and image generation.",
           "highlight": false
         }
       ]

@@ -1,5 +1,9 @@
 # Otome Hearth release notes
 
+## 0.83.6-luma.1 — 2026-12-19
+
+- Fork build of Otome Hearth 0.83.5 with these fixes: Looks and portraits keep the installed base sprite as their likeness, looks follow a framing setting, each kind of picture can have its own connection, and expression edits follow how each love interest shows a feeling. The story reader's header no longer flickers each time the text advances on a phone. The personality quiz asks about who leads and who yields in pairs, and a love interest who takes charge now matches a player who likes to give it up. A new admin route swaps pictures in a story while the Engine runs, so hand-made sprites install without a restart. A story can give its stickers its own art style in place of the anime chibi look. A scene the narration model refuses or cuts short, such as a sex scene that stops at the threshold, is written again on a fallback connection set per story, and every scene logs which connection wrote it.
+
 ## 0.83.5 — 2026-12-19
 
 - Export Bibles saves the cast file again in Safari and Chrome. (#3017)
