@@ -19,7 +19,7 @@ fi
 tools=$(dirname "$0")
 cd "$(git rev-parse --show-toplevel)"
 die() { echo "rebuild: $*" >&2; exit 1; }
-git diff --quiet && git diff --cached --quiet || die "the working tree has changes; commit or stash them"
+[ -z "$(git status --porcelain)" ] || die "the working tree has changes or untracked files; commit, stash or remove them"
 
 patches=$(sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$tools/patches.list")
 
@@ -77,6 +77,9 @@ for spec in slurp2:slurp otome-forge:otome; do
   built+=("$id $version")
 done
 [ ${#built[@]} -gt 0 ] || die "no package has a patch in patches.list"
+# The build copies bundled package files missing from its owned-path list into sources/engine. Left there,
+# they make the next sync stop on a dirty clone.
+git clean -fdq sources/engine
 
 # Light, and needs unzip, which the container image lacks: run on the host (Node 22 is enough).
 node scripts/validate-catalog.mjs
