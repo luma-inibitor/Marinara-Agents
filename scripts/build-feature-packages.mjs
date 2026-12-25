@@ -576,7 +576,7 @@ const features = [
   },
   {
     id: "slurp2",
-    version: "0.7.1",
+    version: "0.7.2-luma.3",
     minEngineVersion: ROUTE_CONTRACT_BUILT_AGAINST.engineVersion,
     maxEngineExclusive: MAX_ENGINE_EXCLUSIVE,
     name: "Slurp",
@@ -996,7 +996,7 @@ const features = [
   },
   {
     id: "otome-forge",
-    version: "0.89.4",
+    version: "0.89.5-luma.1",
     minEngineVersion: "2.5.1",
     // The browser tab's openConnection prop and the debugMode field of /generate/raw arrived in capability API 1.386.
     capabilityApi: Object.freeze({ major: 1, minor: 386 }),
