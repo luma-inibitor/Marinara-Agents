@@ -323,10 +323,7 @@ export const slurpSettingsSchema = z.object({
       ) as Record<keyof SlurpStoryJobWeights, z.ZodNumber>,
     )
     .strict(),
-  /**
-   * Beats only: a daily world tick and weekly niche patterns per topical tag add shared beat ideas.
-   * See `modules/feed/slp-shared-preseed.ts`.
-   */
+  /** Beats only: a daily world tick and weekly niche patterns per tag add shared ideas (`slp-shared-preseed.ts`). */
   sharedPreseed: z.boolean(),
   /** With the shared preseed on, the world tick may also start a real Slurp-wide platform event. */
   sharedWorldEvents: z.boolean(),
